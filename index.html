@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora Estates | Luxury Real Estate & Interior Design</title>
+  <meta name="description" content="Velora Estates is a premium luxury real estate and interior design website concept with elegant property showcases, design services, gallery, booking form and WhatsApp lead generation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#070807;
+      --deep:#0f1410;
+      --forest:#13251c;
+      --emerald:#1f5b43;
+      --sage:#9caf88;
+      --linen:#f5efe4;
+      --sand:#d8c3a5;
+      --copper:#b9814f;
+      --brown:#5b3f2b;
+      --muted:#b7aa96;
+      --line:rgba(245,239,228,.16);
+      --glass:rgba(245,239,228,.075);
+      --shadow:0 30px 90px rgba(0,0,0,.45);
+      --radius:30px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Manrope",system-ui,sans-serif;
+      color:var(--linen);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(31,91,67,.35), transparent 30%),
+        radial-gradient(circle at 85% 12%, rgba(185,129,79,.22), transparent 27%),
+        radial-gradient(circle at 45% 88%, rgba(156,175,136,.16), transparent 34%),
+        linear-gradient(135deg,#050605,#101511 48%,#080907);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    section{padding:96px 6%}
+    h1,h2,h3{font-family:"Cormorant Garamond",serif;line-height:.98;letter-spacing:-.035em}
+    p{color:var(--muted);line-height:1.78}
+
+    /* IMAGE REPLACE GUIDE
+      Replace Unsplash URLs with your own files like:
+      images/hero-villa.jpg
+      images/interior-suite.jpg
+      images/property-1.jpg
+      images/property-2.jpg
+      images/property-3.jpg
+      images/designer.jpg
+      images/gallery-1.jpg etc.
+    */
+
+    .header{
+      position:fixed;top:18px;left:50%;transform:translateX(-50%);
+      width:min(1200px,92%);z-index:999;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:13px 15px;border:1px solid var(--line);border-radius:999px;
+      background:rgba(7,8,7,.72);backdrop-filter:blur(22px);box-shadow:0 18px 60px rgba(0,0,0,.35);
+    }
+    .logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em;font-size:13px;white-space:nowrap}
+    .logo-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--linen),var(--sand),var(--copper));color:#111;font-family:"Cormorant Garamond",serif;font-size:25px;box-shadow:0 12px 30px rgba(185,129,79,.26)}
+    .nav{display:flex;align-items:center;gap:3px}
+    .nav a{padding:10px 13px;border-radius:999px;color:#d8cbb7;font-size:13px;font-weight:800;transition:.25s}
+    .nav a:hover,.nav a.active{background:rgba(245,239,228,.1);color:#fff}
+    .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:rgba(245,239,228,.08);color:var(--linen);font-size:24px;cursor:pointer}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 22px;border-radius:999px;border:0;font-weight:900;cursor:pointer;transition:.25s;white-space:nowrap}
+    .btn-main{background:linear-gradient(135deg,var(--linen),var(--sand),var(--copper));color:#10100d;box-shadow:0 18px 45px rgba(185,129,79,.23)}
+    .btn-soft{border:1px solid var(--line);background:rgba(245,239,228,.08);color:var(--linen);backdrop-filter:blur(14px)}
+    .btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+
+    .hero{min-height:100vh;padding-top:150px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:54px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(245,239,228,.075);color:#dbcab4;font-size:12px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 8px rgba(156,175,136,.13)}
+    .hero h1{font-size:clamp(54px,8.6vw,118px);margin:24px 0 20px}
+    .accent{background:linear-gradient(135deg,#fff,var(--sand),var(--copper));-webkit-background-clip:text;color:transparent}
+    .hero p{max-width:640px;font-size:18px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;max-width:650px}
+    .meta{border:1px solid var(--line);border-radius:24px;padding:18px;background:rgba(245,239,228,.065)}
+    .meta strong{display:block;font-size:28px;color:#fff;font-family:"Cormorant Garamond",serif}.meta span{font-size:12px;color:var(--muted);font-weight:800}
+
+    .hero-art{height:650px;position:relative;perspective:1200px}
+    .image-card{position:absolute;overflow:hidden;border:1px solid rgba(245,239,228,.18);background:#111;border-radius:36px;box-shadow:var(--shadow)}
+    .image-card img{width:100%;height:100%;object-fit:cover}.image-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.58))}
+    .art-main{right:0;top:0;width:82%;height:70%;transform:rotateY(-7deg) rotateZ(1.5deg)}
+    .art-side{left:0;bottom:78px;width:50%;height:34%;transform:rotateZ(-4deg)}
+    .floating-panel{position:absolute;right:7%;bottom:0;z-index:5;width:320px;border:1px solid var(--line);border-radius:28px;background:rgba(8,10,8,.78);backdrop-filter:blur(20px);padding:24px;box-shadow:var(--shadow)}
+    .floating-panel b{display:block;color:#fff;font-size:21px;margin-bottom:8px}.floating-panel p{font-size:14px}
+
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:44px}.section-head h2{font-size:clamp(40px,5.2vw,72px);max-width:780px}.section-head p{max-width:430px}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;border:1px solid var(--line);border-radius:42px;background:rgba(245,239,228,.055);padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.24)}
+    .split-img{height:560px;border-radius:32px;overflow:hidden;box-shadow:var(--shadow)}.split-img img{width:100%;height:100%;object-fit:cover}
+    .content h2{font-size:clamp(40px,5.2vw,72px);margin:18px 0}.content p{font-size:17px;margin-bottom:17px}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}.mini{border:1px solid var(--line);border-radius:22px;padding:19px;background:rgba(245,239,228,.06)}.mini b{display:block;color:#fff;margin-bottom:7px}.mini span{font-size:14px;color:var(--muted);line-height:1.55}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(245,239,228,.06);box-shadow:0 18px 55px rgba(0,0,0,.25);transition:.28s}.card:hover{transform:translateY(-8px)}.card-img{height:280px;overflow:hidden}.card-img img{width:100%;height:100%;object-fit:cover;transition:.55s}.card:hover img{transform:scale(1.08)}.card-body{padding:24px}.card h3{font-size:32px;margin-bottom:10px}.price{display:inline-flex;margin-top:16px;color:#ffe0b4;font-weight:900}.pill{display:inline-flex;padding:7px 11px;border-radius:999px;background:rgba(156,175,136,.12);color:#dce8cf;font-size:12px;font-weight:900;margin-top:16px}
+
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.service{border:1px solid var(--line);border-radius:28px;padding:28px;background:linear-gradient(180deg,rgba(245,239,228,.075),rgba(245,239,228,.035));box-shadow:0 18px 55px rgba(0,0,0,.2)}.service .num{font-family:"Cormorant Garamond",serif;font-size:42px;color:var(--sand);margin-bottom:30px}.service h3{font-size:28px;margin-bottom:12px}
+
+    .gallery{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:290px 290px;gap:18px}.g-item{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 55px rgba(0,0,0,.26);cursor:zoom-in}.g-item.large{grid-row:span 2}.g-item img{width:100%;height:100%;object-fit:cover;transition:.55s}.g-item:hover img{transform:scale(1.08)}.g-label{position:absolute;left:18px;bottom:18px;background:rgba(0,0,0,.52);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:999px;padding:10px 14px;font-weight:900;color:#fff}
+
+    .lead{display:grid;grid-template-columns:1fr 1fr;gap:30px}.panel{border:1px solid var(--line);border-radius:40px;background:rgba(245,239,228,.065);padding:34px;box-shadow:var(--shadow)}.panel h2{font-size:clamp(40px,5vw,68px);margin:16px 0}.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.full{grid-column:1/-1}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:18px;background:rgba(0,0,0,.25);color:var(--linen);outline:none;padding:16px;font:inherit}option{color:#111}textarea{min-height:124px;resize:vertical}input::placeholder,textarea::placeholder{color:#958a79}.list{display:grid;gap:14px;margin-top:25px}.list-row{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:15px 0;color:var(--muted)}.list-row b{color:#fff}
+
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.review{border:1px solid var(--line);border-radius:30px;padding:28px;background:rgba(245,239,228,.06);box-shadow:0 18px 55px rgba(0,0,0,.24)}.stars{color:#f4d9a6;letter-spacing:3px;font-weight:900;margin-bottom:15px}.review p{color:#d6c9b5;margin-bottom:18px}.review b{color:#fff}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}.contact-img{min-height:530px;border-radius:40px;border:1px solid var(--line);background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=85') center/cover;box-shadow:var(--shadow);position:relative}.contact-card{position:absolute;left:24px;right:24px;bottom:24px;border:1px solid var(--line);border-radius:26px;background:rgba(8,10,8,.78);backdrop-filter:blur(18px);padding:22px}.info{display:grid;gap:14px;margin:25px 0}.info-item{display:flex;gap:14px;border:1px solid var(--line);border-radius:22px;padding:18px;background:rgba(245,239,228,.055)}.icon{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--linen),var(--sand),var(--copper));color:#111;font-weight:900;flex:none}
+    .whatsapp{position:fixed;right:22px;bottom:22px;z-index:998;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:white;font-size:25px;font-weight:900;box-shadow:0 18px 55px rgba(0,0,0,.4)}
+    .lightbox{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.86);backdrop-filter:blur(10px)}.lightbox.open{display:flex}.lightbox img{max-width:min(1100px,94vw);max-height:86vh;border-radius:24px;box-shadow:var(--shadow);object-fit:contain}.lightbox button{position:absolute;top:22px;right:22px;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.11);color:#fff;font-size:28px;cursor:pointer}
+    footer{border-top:1px solid var(--line);padding:34px 6% 44px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(28px);transition:.75s}.reveal.show{opacity:1;transform:translateY(0)}
+
+    @media(max-width:1050px){
+      .header{top:12px;border-radius:24px;align-items:flex-start;flex-wrap:wrap}.menu-btn{display:grid;place-items:center}.nav{order:3;width:100%;display:none;flex-direction:column;align-items:stretch;padding-top:12px}.nav.open{display:flex}.nav a{text-align:center;background:rgba(245,239,228,.06);padding:14px}.header .btn{display:none}
+      .hero,.split,.lead,.contact{grid-template-columns:1fr}.hero{padding-top:140px}.hero-art{order:-1;height:550px}.art-main{width:86%;height:66%}.art-side{width:55%;height:32%;bottom:82px}.section-head{display:block}.section-head p{margin-top:16px}.grid-3,.reviews{grid-template-columns:1fr 1fr}.services{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:260px 260px 260px}.g-item.large{grid-row:span 1;grid-column:span 2}
+    }
+    @media(max-width:640px){
+      section{padding:72px 5%}.logo span:last-child{font-size:11px}.hero h1{font-size:52px}.hero p{font-size:16px}.actions{display:grid;grid-template-columns:1fr}.btn{width:100%}.hero-meta{grid-template-columns:1fr}.hero-art{height:470px}.art-main{width:91%;height:60%;top:16px}.art-side{width:62%;height:30%;bottom:88px}.floating-panel{left:0;right:0;bottom:8px;width:auto}.split,.panel{padding:22px;border-radius:30px}.split-img{height:360px}.mini-grid,.grid-3,.services,.form,.reviews{grid-template-columns:1fr}.card-img{height:250px}.gallery{display:grid;grid-template-columns:1fr;grid-template-rows:none}.g-item,.g-item.large{height:265px;grid-column:auto;grid-row:auto}.list-row{display:block}.contact-img{min-height:430px}footer{display:block;text-align:center;line-height:1.8}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="#home" class="logo"><span class="logo-mark">V</span><span>VELORA ESTATES</span></a>
+    <nav class="nav" id="nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">Vision</a>
+      <a href="#properties">Properties</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#consultation">Consultation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-main" href="#consultation">Book Consultation</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </header>
+
+  <a class="whatsapp" href="https://wa.me/923428305707?text=Hello%20Velora%20Estates,%20I%20want%20a%20luxury%20property%20or%20interior%20consultation" target="_blank" aria-label="WhatsApp">✆</a>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow"><i></i> Luxury Real Estate & Interior Design</div>
+        <h1>Designing spaces that feel <span class="accent">rare, calm and expensive.</span></h1>
+        <p>Velora Estates is a premium website concept for luxury property sales, interior design, private villas, penthouses and high-end business spaces.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#properties">Explore Properties →</a>
+          <a class="btn btn-soft" href="#portfolio">View Design Gallery</a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta"><strong>$25M+</strong><span>Luxury assets presented</span></div>
+          <div class="meta"><strong>48+</strong><span>Premium interiors planned</span></div>
+          <div class="meta"><strong>4.9★</strong><span>Client experience score</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="image-card art-main"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=85" alt="Luxury villa exterior"></div>
+        <div class="image-card art-side"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85" alt="Luxury living room"></div>
+        <div class="floating-panel"><b>Private Luxury Portfolio</b><p>Showcase villas, penthouses, offices and interior concepts with a premium client-focused layout.</p></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="split reveal">
+        <div class="split-img"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Elegant interior design"></div>
+        <div class="content">
+          <div class="eyebrow"><i></i> Brand Vision</div>
+          <h2>Not just property. A complete luxury lifestyle presentation.</h2>
+          <p>This design is for a premium business that sells trust, taste and value before the client even sends a message.</p>
+          <p>Use it for real estate agencies, interior studios, architecture firms, luxury furniture brands or investment property consultants.</p>
+          <div class="mini-grid">
+            <div class="mini"><b>High-end visual identity</b><span>Deep green, linen, copper and sand colors give a luxury editorial feel.</span></div>
+            <div class="mini"><b>Image-first layout</b><span>Large replaceable images make the site look expensive instantly.</span></div>
+            <div class="mini"><b>Lead generation</b><span>WhatsApp consultation form turns visitors into serious enquiries.</span></div>
+            <div class="mini"><b>Mobile-first build</b><span>Clean phone layout, sticky navigation and no overflow issues.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="properties">
+      <div class="section-head reveal"><h2>Featured luxury spaces for premium buyers.</h2><p>Property cards can be replaced with villas, apartments, offices, showrooms or custom design packages.</p></div>
+      <div class="grid-3">
+        <article class="card reveal"><div class="card-img"><img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=85" alt="Luxury modern villa"></div><div class="card-body"><h3>Modern Signature Villa</h3><p>Private garden, open lounge, double-height entrance and smart luxury finishing.</p><span class="price">Starting from $850,000</span><br><span class="pill">Private Villa</span></div></article>
+        <article class="card reveal"><div class="card-img"><img src="https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=900&q=85" alt="Luxury penthouse interior"></div><div class="card-body"><h3>Skyline Penthouse</h3><p>Premium city-view living with custom interiors, lounge layout and statement lighting.</p><span class="price">Starting from $1.2M</span><br><span class="pill">Penthouse</span></div></article>
+        <article class="card reveal"><div class="card-img"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Luxury office space"></div><div class="card-body"><h3>Executive Office Suite</h3><p>Luxury corporate workspace for founders, consultants and premium client meetings.</p><span class="price">Custom Quote</span><br><span class="pill">Business Space</span></div></article>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head reveal"><h2>Premium services with clean business positioning.</h2><p>These sections make the website suitable for a luxury agency, design studio or property brand.</p></div>
+      <div class="services reveal">
+        <div class="service"><div class="num">01</div><h3>Luxury Property Sales</h3><p>Showcase premium homes, villas, apartments and commercial spaces with strong CTAs.</p></div>
+        <div class="service"><div class="num">02</div><h3>Interior Design</h3><p>Offer complete interior planning, mood boards, material selection and styling.</p></div>
+        <div class="service"><div class="num">03</div><h3>Investment Advisory</h3><p>Position the business as a premium guide for serious buyers and investors.</p></div>
+        <div class="service"><div class="num">04</div><h3>Private Consultation</h3><p>Collect client details through WhatsApp and consultation forms for fast lead capture.</p></div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-head reveal"><h2>Image gallery for interiors, villas and luxury details.</h2><p>Every image is replaceable later with your own files inside an images folder.</p></div>
+      <div class="gallery reveal">
+        <div class="g-item large"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=85" alt="Luxury living room"><span class="g-label">Living Concept</span></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85" alt="Luxury lounge"><span class="g-label">Interior Mood</span></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Modern home exterior"><span class="g-label">Villa Exterior</span></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Luxury bedroom"><span class="g-label">Bedroom Suite</span></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=900&q=85" alt="Premium office"><span class="g-label">Executive Office</span></div>
+      </div>
+    </section>
+
+    <section id="consultation">
+      <div class="lead">
+        <div class="panel reveal">
+          <div class="eyebrow"><i></i> Consultation Form</div>
+          <h2>Request a private consultation.</h2>
+          <p>Send property, interior or investment enquiries directly to WhatsApp.</p>
+          <form class="form" onsubmit="sendLead(event)">
+            <input id="name" type="text" placeholder="Your name" required>
+            <input id="phone" type="tel" placeholder="Phone / WhatsApp" required>
+            <select id="service" required><option value="">Select service</option><option>Luxury Property Buying</option><option>Interior Design</option><option>Office / Commercial Space</option><option>Investment Consultation</option></select>
+            <select id="budget" required><option value="">Budget range</option><option>Under $100,000</option><option>$100,000 - $500,000</option><option>$500,000 - $1M</option><option>$1M+</option></select>
+            <textarea id="message" class="full" placeholder="Tell us what you want: villa, apartment, office, interior style, location, size etc."></textarea>
+            <button class="btn btn-main full" type="submit">Send Enquiry on WhatsApp</button>
+          </form>
+        </div>
+        <div class="panel reveal">
+          <div class="eyebrow"><i></i> Premium Process</div>
+          <h2>How we guide clients.</h2>
+          <div class="list">
+            <div class="list-row"><b>Step 01</b><span>Understand requirement and budget</span></div>
+            <div class="list-row"><b>Step 02</b><span>Share selected properties or design direction</span></div>
+            <div class="list-row"><b>Step 03</b><span>Prepare visual proposal and consultation</span></div>
+            <div class="list-row"><b>Step 04</b><span>Finalize visit, design plan or purchase path</span></div>
+          </div>
+          <div class="actions"><a class="btn btn-soft" href="#properties">View Properties</a><a class="btn btn-soft" href="#portfolio">See Gallery</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="section-head reveal"><h2>Built for trust before the first call.</h2><p>Premium testimonials can be replaced with real client reviews.</p></div>
+      <div class="reviews">
+        <article class="review reveal"><div class="stars">★★★★★</div><p>“The presentation felt premium, clear and very professional. Perfect for high-value clients.”</p><b>Daniel Roberts</b></article>
+        <article class="review reveal"><div class="stars">★★★★★</div><p>“Beautiful design direction, strong visuals and smooth WhatsApp consultation flow.”</p><b>Ayesha Khan</b></article>
+        <article class="review reveal"><div class="stars">★★★★★</div><p>“It looks like a serious luxury brand, not a normal template website.”</p><b>Marcus Lee</b></article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="panel reveal">
+          <div class="eyebrow"><i></i> Contact</div>
+          <h2>Start your luxury project.</h2>
+          <p>Use this section for real estate office details, interior design studio address or business contact information.</p>
+          <div class="info">
+            <div class="info-item"><span class="icon">☎</span><div><b>Phone</b><p>+92 342 8305707</p></div></div>
+            <div class="info-item"><span class="icon">✉</span><div><b>Email</b><p>tdawood444@gmail.com</p></div></div>
+            <div class="info-item"><span class="icon">⌖</span><div><b>Office</b><p>Karachi, Pakistan</p></div></div>
+          </div>
+          <a class="btn btn-main" href="https://wa.me/923428305707?text=Hello%20Velora%20Estates,%20I%20want%20details" target="_blank">WhatsApp Now</a>
+        </div>
+        <div class="contact-img reveal"><div class="contact-card"><b>Velora Private Office</b><p>Luxury property consulting, interior concepts and premium business space advisory.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()"><button type="button">×</button><img id="lightboxImg" src="" alt="Preview image"></div>
+
+  <footer><div>© 2026 Velora Estates. All Rights Reserved.</div><div>Luxury Real Estate • Interior Design • Private Consultation</div></footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const nav=document.getElementById('nav');
+    const navLinks=document.querySelectorAll('.nav a');
+    menuBtn.addEventListener('click',()=>{nav.classList.toggle('open');menuBtn.textContent=nav.classList.contains('open')?'×':'☰'});
+    navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.textContent='☰'}));
+    const sections=document.querySelectorAll('main section');
+    window.addEventListener('scroll',()=>{let current='home';sections.forEach(sec=>{if(window.scrollY>=sec.offsetTop-170)current=sec.id});navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))});
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    const lightbox=document.getElementById('lightbox');const lightboxImg=document.getElementById('lightboxImg');
+    document.querySelectorAll('.g-item img').forEach(img=>{img.addEventListener('click',()=>{lightboxImg.src=img.src;lightbox.classList.add('open')})});
+    function closeLightbox(){lightbox.classList.remove('open');lightboxImg.src=''}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+    function sendLead(event){
+      event.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const phone=document.getElementById('phone').value.trim();
+      const service=document.getElementById('service').value;
+      const budget=document.getElementById('budget').value;
+      const message=document.getElementById('message').value.trim() || 'No extra message';
+      const text=`Hello Velora Estates, I want a consultation.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AService: ${encodeURIComponent(service)}%0ABudget: ${encodeURIComponent(budget)}%0AMessage: ${encodeURIComponent(message)}`;
+      window.open(`https://wa.me/923428305707?text=${text}`,'_blank');
+    }
+  </script>
+</body>
+</html>
