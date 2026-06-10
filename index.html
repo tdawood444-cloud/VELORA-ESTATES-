@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,6 +124,39 @@
     @media(max-width:640px){
       section{padding:72px 5%}.logo span:last-child{font-size:11px}.hero h1{font-size:52px}.hero p{font-size:16px}.actions{display:grid;grid-template-columns:1fr}.btn{width:100%}.hero-meta{grid-template-columns:1fr}.hero-art{height:470px}.art-main{width:91%;height:60%;top:16px}.art-side{width:62%;height:30%;bottom:88px}.floating-panel{left:0;right:0;bottom:8px;width:auto}.split,.panel{padding:22px;border-radius:30px}.split-img{height:360px}.mini-grid,.grid-3,.services,.form,.reviews{grid-template-columns:1fr}.card-img{height:250px}.gallery{display:grid;grid-template-columns:1fr;grid-template-rows:none}.g-item,.g-item.large{height:265px;grid-column:auto;grid-row:auto}.list-row{display:block}.contact-img{min-height:430px}footer{display:block;text-align:center;line-height:1.8}
     }
+
+    /* CLEAN IMAGE-FIRST UPDATE */
+    .floating-panel,
+    .contact-card{
+      display:none !important;
+    }
+
+    .hero-art{
+      height:700px;
+    }
+
+    .contact-img{
+      min-height:580px;
+    }
+
+    @media(max-width:1050px){
+      .hero-art{
+        height:600px;
+      }
+      .contact-img{
+        min-height:500px;
+      }
+    }
+
+    @media(max-width:640px){
+      .hero-art{
+        height:500px;
+      }
+      .contact-img{
+        min-height:430px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -162,7 +196,7 @@
       <div class="hero-art reveal">
         <div class="image-card art-main"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=85" alt="Luxury villa exterior"></div>
         <div class="image-card art-side"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85" alt="Luxury living room"></div>
-        <div class="floating-panel"><b>Private Luxury Portfolio</b><p>Showcase villas, penthouses, offices and interior concepts with a premium client-focused layout.</p></div>
+        
       </div>
     </section>
 
@@ -265,7 +299,7 @@
           </div>
           <a class="btn btn-main" href="https://wa.me/923428305707?text=Hello%20Velora%20Estates,%20I%20want%20details" target="_blank">WhatsApp Now</a>
         </div>
-        <div class="contact-img reveal"><div class="contact-card"><b>Velora Private Office</b><p>Luxury property consulting, interior concepts and premium business space advisory.</p></div></div>
+        <div class="contact-img reveal"></div>
       </div>
     </section>
   </main>
